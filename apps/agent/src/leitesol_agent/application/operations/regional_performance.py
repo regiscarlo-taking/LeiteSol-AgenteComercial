@@ -55,7 +55,7 @@ LEVELS = {
     "municipio": ((("c.UF", "uf"), ("c.Municipio", "municipio")), ()),
 }
 ALL_UFS_SQL = """
-    SELECT UF AS uf FROM [IA_COMERCIAL].[vw_dim_geografia]
+    SELECT UF AS uf FROM [IA_COMERCIAL].[mv_dim_geografia]
     WHERE UF NOT IN ('EX', 'US')
 """
 

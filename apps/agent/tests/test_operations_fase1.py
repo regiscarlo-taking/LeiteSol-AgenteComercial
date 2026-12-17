@@ -429,7 +429,7 @@ def test_op15_manager_portfolio_uses_team_tree(fake_fetcher) -> None:
     fetcher = fake_fetcher([LAST_CLOSED, NOT_OPEN, []])
     SellerEvolution().run(fetcher, {"tipo_visao": "carteira_gestor", "participante": "997"}, FULL)
     sql, params = fetcher.calls[-1]
-    assert "vw_hierarquia_equipe" in sql
+    assert "mv_hierarquia_equipe" in sql
     assert "GROUP BY h.GestorId" in sql
     assert "997" in params
 

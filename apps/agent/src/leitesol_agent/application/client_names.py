@@ -34,7 +34,7 @@ EXACT_SQL = """
            MAX(c.RedeNome) AS nome,
            COUNT(*) AS lojas,
            MAX(CASE WHEN UPPER(c.GrupoVendaDescricao) = ? THEN 1 ELSE 0 END) AS grupo_exato
-    FROM [IA_COMERCIAL].[vw_dim_cliente] c
+    FROM [IA_COMERCIAL].[mv_dim_cliente] c
     WHERE c.FlagExterior = 0
       AND (UPPER(c.GrupoVendaDescricao) = ? OR UPPER(c.RedeNome) = ?)
 {scope}    GROUP BY c.Rede
@@ -43,7 +43,7 @@ PARTIAL_SQL = """
     SELECT c.Rede AS rede,
            MAX(c.RedeNome) AS nome,
            COUNT(*) AS lojas
-    FROM [IA_COMERCIAL].[vw_dim_cliente] c
+    FROM [IA_COMERCIAL].[mv_dim_cliente] c
     WHERE c.FlagExterior = 0
       AND (UPPER(c.RedeNome) LIKE ? ESCAPE '\\'
            OR UPPER(c.RazaoSocial) LIKE ? ESCAPE '\\'

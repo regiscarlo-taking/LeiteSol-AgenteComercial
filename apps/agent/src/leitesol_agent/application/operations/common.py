@@ -29,11 +29,15 @@ HISTORY_START = date(2025, 1, 1)
 FAT_RS = "f.Vendas_R - f.Dev_R"
 FAT_KG = "f.Vendas_Kg + f.Bonif_Kg - f.Dev_Kg"
 
+# As operações leem as cópias mv_* das views, com as mesmas colunas. As vw_*
+# leem o espelho por três partes, e a identidade do agente não tem acesso ao
+# espelho (F2.6, plano B, 17-12). As cópias são recarregadas pela procedure
+# IA_COMERCIAL.prc_recarregar_mv.
 UNIVERSE_FROM = """
-    FROM [IA_COMERCIAL].[vw_fato_faturamento] f
-    JOIN [IA_COMERCIAL].[vw_dim_produto] p ON p.ProdutoId = f.ProdutoId
-    JOIN [IA_COMERCIAL].[vw_dim_cliente] c ON c.ClienteId = f.ClienteId
-    LEFT JOIN [IA_COMERCIAL].[vw_dim_representante] r ON r.RepresentanteId = c.RCAAtual
+    FROM [IA_COMERCIAL].[mv_fato_faturamento] f
+    JOIN [IA_COMERCIAL].[mv_dim_produto] p ON p.ProdutoId = f.ProdutoId
+    JOIN [IA_COMERCIAL].[mv_dim_cliente] c ON c.ClienteId = f.ClienteId
+    LEFT JOIN [IA_COMERCIAL].[mv_dim_representante] r ON r.RepresentanteId = c.RCAAtual
 """
 
 METRICS = {
@@ -44,18 +48,18 @@ METRICS = {
 
 LAST_CLOSED_SQL = """
     SELECT MAX(CASE WHEN MesFechado = 1 THEN Data END) AS UltimaFechada
-    FROM [IA_COMERCIAL].[vw_dim_calendario]
+    FROM [IA_COMERCIAL].[mv_dim_calendario]
 """
 
 OPEN_MONTHS_SQL = """
     SELECT MAX(CASE WHEN MesFechado = 0 THEN 1 ELSE 0 END) AS TemParcial
-    FROM [IA_COMERCIAL].[vw_dim_calendario]
+    FROM [IA_COMERCIAL].[mv_dim_calendario]
     WHERE Data >= ? AND Data < ?
 """
 
 PRODUCT_TERMS_SQL = """
     SELECT DISTINCT TermoNormalizado
-    FROM [IA_COMERCIAL].[vw_produto_termo]
+    FROM [IA_COMERCIAL].[mv_produto_termo]
 """
 
 # Sinônimos de produto (RT35): só as linhas do glossário que apontam para o
@@ -69,7 +73,7 @@ PRODUCT_SYNONYMS_SQL = """
 
 PRODUCT_TREE_SQL = """
     SELECT TOP 1 1 AS Existe
-    FROM [IA_COMERCIAL].[vw_dim_produto]
+    FROM [IA_COMERCIAL].[mv_dim_produto]
     WHERE UPPER(Familia) = ? OR UPPER(Grupamento) = ? OR UPPER(Subtotal) = ?
 """
 
@@ -195,7 +199,7 @@ def product_filter(fetcher: SqlFetcher, text: str) -> tuple[str, list[Any]] | No
         return None
     placeholders = ", ".join("?" for _ in terms)
     return (
-        "p.ProdutoId IN (SELECT t.ProdutoId FROM [IA_COMERCIAL].[vw_produto_termo] t "
+        "p.ProdutoId IN (SELECT t.ProdutoId FROM [IA_COMERCIAL].[mv_produto_termo] t "
         f"WHERE t.TermoNormalizado IN ({placeholders}) "
         "GROUP BY t.ProdutoId HAVING COUNT(DISTINCT t.TermoNormalizado) = ?)",
         [*terms, len(terms)],

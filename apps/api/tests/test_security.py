@@ -25,6 +25,8 @@ FORBIDDEN_TABLES = (
     "AGT_GESTAO_PENDENCIA",
     "vw_hierarquia_equipe",
     "vw_rls_alcance",
+    "mv_hierarquia_equipe",
+    "mv_rls_alcance",
 )
 
 

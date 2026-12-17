@@ -68,7 +68,7 @@ def build_query(
                c.PrimeiraCompraCadastro AS primeira_compra_cadastro,
                p.competencia_compra, p.fat_rs, p.fat_kg
         FROM periodo p
-        JOIN [IA_COMERCIAL].[vw_dim_cliente] c ON c.ClienteId = p.ClienteId
+        JOIN [IA_COMERCIAL].[mv_dim_cliente] c ON c.ClienteId = p.ClienteId
         WHERE NOT EXISTS (
             SELECT 1 FROM mensal h
             WHERE h.ClienteId = p.ClienteId AND h.Data < ? AND h.fat_rs > 0

@@ -82,21 +82,21 @@ def build_query(
     sql = f"""
         WITH alvo AS (
             SELECT DISTINCT c.Rede
-            FROM [IA_COMERCIAL].[vw_dim_cliente] c
+            FROM [IA_COMERCIAL].[mv_dim_cliente] c
             WHERE {target_clause}
         ),
         carteira AS (
             SELECT c.ClienteId, c.RazaoSocial, c.Rede, c.RedeNome, c.UF, c.RCAAtual,
                    r.Representante, r.PapelComercial, r.Gestor
-            FROM [IA_COMERCIAL].[vw_dim_cliente] c
+            FROM [IA_COMERCIAL].[mv_dim_cliente] c
             JOIN alvo a ON a.Rede = c.Rede
-            LEFT JOIN [IA_COMERCIAL].[vw_dim_representante] r ON r.RepresentanteId = c.RCAAtual
+            LEFT JOIN [IA_COMERCIAL].[mv_dim_representante] r ON r.RepresentanteId = c.RCAAtual
             WHERE 1 = 1
 {portfolio.sql}        ),
         venda AS (
             SELECT f.ClienteId, SUM({FAT_RS}) AS fat_rs, SUM({FAT_KG}) AS fat_kg
-            FROM [IA_COMERCIAL].[vw_fato_faturamento] f
-            JOIN [IA_COMERCIAL].[vw_dim_produto] p ON p.ProdutoId = f.ProdutoId
+            FROM [IA_COMERCIAL].[mv_fato_faturamento] f
+            JOIN [IA_COMERCIAL].[mv_dim_produto] p ON p.ProdutoId = f.ProdutoId
             WHERE f.Data >= ? AND f.Data < ?
               AND f.ClienteId IN (SELECT ClienteId FROM carteira)
 {sales.sql}            GROUP BY f.ClienteId

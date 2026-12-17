@@ -27,8 +27,16 @@ def _table_entities(names: tuple[str, ...]) -> tuple[CatalogEntity, ...]:
 
 
 def _view_entities(names: tuple[str, ...]) -> tuple[CatalogEntity, ...]:
+    # O nome público continua o da view (dim_cliente...), mas a leitura é na
+    # cópia mv_*, com as mesmas colunas: a view lê o espelho por três partes, e
+    # a identidade do agente não tem acesso ao espelho (F2.6, plano B, 17-12).
     return tuple(
-        CatalogEntity(name.removeprefix("vw_").lower(), "IA_COMERCIAL", name, "view")
+        CatalogEntity(
+            name.removeprefix("vw_").lower(),
+            "IA_COMERCIAL",
+            "mv_" + name.removeprefix("vw_"),
+            "view",
+        )
         for name in names
     )
 

@@ -14,10 +14,13 @@ from leitesol_agent.domain.models import Scope
 # O próprio código da equipe entra como vendedor: vw_hierarquia_equipe só
 # ancora (Nivel 0) supervisores que têm subordinado, e uma equipe concedida
 # que é um gestor autossupervisionado (ex.: 967) ficaria vazia sem isso.
+# A árvore é lida na mv_hierarquia_equipe, cópia da view, porque a view lê o
+# espelho e a identidade do agente não tem acesso a ele (F2.6, plano B). A
+# âncora de e-mail continua na view, que lê só a cópia da planilha.
 SCOPE_SQL = """
     SELECT u.EquipeId, h.RepresentanteId
     FROM [IA_COMERCIAL].[vw_rls_usuario_equipe] u
-    LEFT JOIN [IA_COMERCIAL].[vw_hierarquia_equipe] h ON h.GestorId = u.EquipeId
+    LEFT JOIN [IA_COMERCIAL].[mv_hierarquia_equipe] h ON h.GestorId = u.EquipeId
     WHERE u.Email = ?
 """
 

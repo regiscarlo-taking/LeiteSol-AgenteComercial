@@ -59,8 +59,8 @@ VIEW_TEXT = {
     "vendas_gestor": "vendas do gestor (clientes cujo vendedor atual é o próprio gestor)",
 }
 TEAM_JOIN = (
-    "JOIN [IA_COMERCIAL].[vw_hierarquia_equipe] h ON h.RepresentanteId = c.RCAAtual\n"
-    "        LEFT JOIN [IA_COMERCIAL].[vw_dim_representante] g ON g.RepresentanteId = h.GestorId"
+    "JOIN [IA_COMERCIAL].[mv_hierarquia_equipe] h ON h.RepresentanteId = c.RCAAtual\n"
+    "        LEFT JOIN [IA_COMERCIAL].[mv_dim_representante] g ON g.RepresentanteId = h.GestorId"
 )
 
 
