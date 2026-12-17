@@ -56,7 +56,7 @@ def entity_filter(entity: str, text: str) -> tuple[str, list[Any]]:
         return clause, params
     inner = re.sub(r"\bc\.", "k.", clause)
     return (
-        f"c.Rede IN (SELECT k.Rede FROM [IA_COMERCIAL].[vw_dim_cliente] k WHERE {inner})",
+        f"c.Rede IN (SELECT k.Rede FROM [IA_COMERCIAL].[mv_dim_cliente] k WHERE {inner})",
         params,
     )
 

@@ -40,7 +40,7 @@ from leitesol_agent.domain.models import Notice, Scope
 
 GROUPS_SQL = """
     SELECT DISTINCT Grupamento AS grupamento
-    FROM [IA_COMERCIAL].[vw_dim_produto]
+    FROM [IA_COMERCIAL].[mv_dim_produto]
     WHERE FlagProdutoAcabado = 1 AND Grupamento IS NOT NULL
 """
 UNCLASSIFIED_SEGMENTS = {"ND", "OUTRO", "OUTROS", "SEM SEGMENTO"}

@@ -95,7 +95,7 @@ def build_query(
     seller_join = (
         ""
         if attribution == "carteira_atual"
-        else "LEFT JOIN [IA_COMERCIAL].[vw_dim_representante] v "
+        else "LEFT JOIN [IA_COMERCIAL].[mv_dim_representante] v "
         "ON v.RepresentanteId = f.VendedorId"
     )
     sql = f"""
